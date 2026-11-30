@@ -433,7 +433,7 @@ function switchSection(id) {
 // ============================================================
 // PLAYER FILTERS
 // ============================================================
-function getJFiltered() {
+function getJFiltered(fullSeason) {
   const s=document.getElementById('jSearch').value.toLowerCase();
   const team=document.getElementById('jTeam').value;
   const minG=parseInt(document.getElementById('jMinG').value)||0;
@@ -456,10 +456,11 @@ function getJFiltered() {
     if(s&&!p.name.toLowerCase().includes(s)&&!p.Equipo.toLowerCase().includes(s))return false;
     if(jPhase==='regular'&&!p._regular)return false;
     if(jPhase==='post'&&!p._post)return false;
-    if(ak&&!isNaN(av)&&!chk(p[ak],op,av))return false;
-    if(ak2&&!isNaN(av2)&&!chk(p[ak2],op2,av2))return false;
-    if(ak3&&!isNaN(av3)&&!chk(p[ak3],op3,av3))return false;
-    if(ak4&&!isNaN(av4)&&!chk(p[ak4],op4,av4))return false;
+    const v=fullSeason?p:getPlayerData(p);
+    if(ak&&!isNaN(av)&&!chk(v[ak],op,av))return false;
+    if(ak2&&!isNaN(av2)&&!chk(v[ak2],op2,av2))return false;
+    if(ak3&&!isNaN(av3)&&!chk(v[ak3],op3,av3))return false;
+    if(ak4&&!isNaN(av4)&&!chk(v[ak4],op4,av4))return false;
     return true;
   });
 }
@@ -534,7 +535,7 @@ document.querySelectorAll('#jCardAdv thead th').forEach(th=>{
 // ============================================================
 // TEAM FILTERS
 // ============================================================
-function getTFiltered() {
+function getTFiltered(fullSeason) {
   const ak=document.getElementById('tAttr').value;
   const op=document.getElementById('tOp').value;
   const av=parseFloat(document.getElementById('tAttrVal').value);
@@ -551,10 +552,11 @@ function getTFiltered() {
   return TEAMS.filter(t=>{
     if(tPhase==='regular'&&!t._regular)return false;
     if(tPhase==='post'&&!t._post)return false;
-    if(ak&&!isNaN(av)&&!chk(t[ak],op,av))return false;
-    if(ak2&&!isNaN(av2)&&!chk(t[ak2],op2,av2))return false;
-    if(ak3&&!isNaN(av3)&&!chk(t[ak3],op3,av3))return false;
-    if(ak4&&!isNaN(av4)&&!chk(t[ak4],op4,av4))return false;
+    const v=fullSeason?t:getTTableData(t);
+    if(ak&&!isNaN(av)&&!chk(v[ak],op,av))return false;
+    if(ak2&&!isNaN(av2)&&!chk(v[ak2],op2,av2))return false;
+    if(ak3&&!isNaN(av3)&&!chk(v[ak3],op3,av3))return false;
+    if(ak4&&!isNaN(av4)&&!chk(v[ak4],op4,av4))return false;
     return true;
   });
 }
@@ -615,7 +617,7 @@ function setLPhase(v) {
 document.querySelectorAll('#tCardBasic thead th').forEach(th=>{
   th.addEventListener('click',()=>{
     if(tSort===th.dataset.c)tDir=tDir==='desc'?'asc':'desc';
-    else{tSort=th.dataset.c;tDir=th.dataset.d||'desc';}
+    else{tSort=th.dataset.c;tDir=tSideDir(tSort,th.dataset.d||'desc');}
     renderTTable();
   });
 });
@@ -623,7 +625,7 @@ document.querySelectorAll('#tCardBasic thead th').forEach(th=>{
 document.querySelectorAll('#tCardAdv thead th').forEach(th=>{
   th.addEventListener('click',()=>{
     if(tAdvSort===th.dataset.ca)tAdvDir=tAdvDir==='desc'?'asc':'desc';
-    else{tAdvSort=th.dataset.ca;tAdvDir=th.dataset.da||'desc';}
+    else{tAdvSort=th.dataset.ca;tAdvDir=tSideDir(tAdvSort,th.dataset.da||'desc');}
     renderTAdvTable();
   });
 });

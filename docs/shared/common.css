@@ -1633,3 +1633,10 @@ input[type=date]::-webkit-calendar-picker-indicator:hover{opacity:1;}
   .tgm-scope .tgm-roster-table tr > :nth-child(3){display:none;}
   .tgm-scope .tf-name-cell .p-avatar{display:none;}
 }
+
+/* Equipos > Tabla: vista Equipo / Rivales */
+.t-side-note{display:none;margin:12px 0 0;padding:0 40px;font-size:.76rem;color:var(--muted);}
+.t-side-note strong{color:var(--teal-l);}
+#sec-t-tabla.t-side-opp .t-side-note{display:block;}
+#sec-t-tabla.t-side-opp .t-own-only{display:none;}
+@media (max-width:640px){.t-side-note{padding:0 12px;}}

@@ -591,6 +591,12 @@ Bloque "REDISEÑO UI" al final de `docs/shared/common.css`. Puntos a tener en cu
 - **Ficha sin scroll interno** (Argentina, Nacional, Desarrollo): las tablas de Plantel e Historial no llevan `max-height` ni scroll propio; solo scrollea la página. Estilos en el bloque "Ficha de equipo: proporciones compactas" al final de `common.css`. En ≤640px el Plantel oculta el dorsal y muestra Frescura solo como %, el Historial oculta el ícono de stats y la timeline oculta el estadio; en <360px se ocultan además Edad y las fotos. Probado sin desborde en todos los equipos a 320, 360, 390 y 1440px. Una columna nueva tiene que volver a probarse en esos anchos.
 - **"Comparar T-T" eliminado** de las 4 ligas (pestaña, panel, selección de filas y su JS; `argentina_formativas` no se tocó). Las menciones a `t-tcmp`/`toggleTeamSelection` más abajo son históricas. Orden de sub-tabs de Equipos: Tabla → Ficha → el resto (`_SUB_IDX` sigue ese orden).
 
+## Equipos > Tabla: vista Equipo / Rivales (30/11/2026, las 4 ligas)
+- Selector `Vista` (`#tSideOwn`/`#tSideOpp`, `setTSide`). "Rivales" = lo que promedian los rivales contra cada equipo. Todo en `common.js`: `getTTableData(t)` toma el objeto de `getTeamData(t)` (respeta período/condición/etapa) y `computeOppStats` pasa su `_gamelog` por `computeTeamStatsFromGames` con `myS`/`oppS` invertidos. Cada objeto de período guarda su `_gamelog`.
+- PJ/G/P/W%, PACE y ratings siguen siendo del equipo; KM, ORtg y NetRtg se ocultan (`.t-own-only`).
+- Orden (`tSideDir`): primero la mejor defensa. Los colores avanzados se invierten. Tooltips en `T_OPP_TIPS`.
+- Los filtros por estadística de Jugadores y Equipos (en las dos vistas) usan los valores visibles según período/condición/etapa; los gráficos comparativos usan `getJFiltered(true)`/`getTFiltered(true)` (temporada completa, stats propias). El mínimo de PJ de Jugadores sigue siendo sobre la temporada. Una columna nueva de la tabla de equipos necesita su tooltip en `T_OPP_TIPS` y revisar `tSideDir`.
+
 ## Clutch — Jugadores > Clutch y Equipos > Clutch (noviembre 2026, las 4 ligas)
 
 **Definición (criterio NBA, decisión del usuario):** últimos 5 minutos del 4.º cuarto y **prórrogas enteras**, con diferencia ≤ 5 puntos **antes** de cada jugada (la situación puede entrar y salir del clutch). Constantes `WINDOW_SECS`, `OT_SECS`, `MAX_MARGIN` en `scraper/clutch_stats.py`.

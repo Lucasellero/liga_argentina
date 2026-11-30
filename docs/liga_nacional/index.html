@@ -487,18 +487,18 @@
           <th data-c="MPG" data-d="desc" data-tip="Minutos por partido">MIN</th>
           <th data-c="VPG" data-d="desc" data-tip="Valoración por partido">VAL</th>
           <th data-c="PPG" data-d="desc" data-tip="Puntos por partido">PTS</th>
-          <th data-c="TCAPG" data-d="desc" class="tc-group" data-tip="Tiros de campo intentados/partido (2P + 3P)">TCC</th>
-          <th data-c="TCIPG" data-d="desc" class="tc-group" data-tip="Tiros de campo convertidos/partido (2P + 3P)">TCI</th>
-          <th data-c="TC%" data-d="desc" class="tc-group" data-tip="% tiros de campo · (T2I + T3I) / (T2A + T3A)">TC%</th>
-          <th data-c="T2APG" data-d="desc" data-tip="Tiros de 2 pts intentados/partido">T2C</th>
-          <th data-c="T2IPG" data-d="desc" data-tip="Tiros de 2 pts convertidos/partido">T2I</th>
-          <th data-c="T2%" data-d="desc" data-tip="% de tiros de 2 pts · T2I / T2A">T2%</th>
-          <th data-c="T3APG" data-d="desc" data-tip="Tiros de 3 pts intentados/partido">T3C</th>
-          <th data-c="T3IPG" data-d="desc" data-tip="Tiros de 3 pts convertidos/partido">T3I</th>
-          <th data-c="T3%" data-d="desc" data-tip="% de tiros de 3 pts · T3I / T3A">T3%</th>
-          <th data-c="T1APG" data-d="desc" data-tip="Tiros libres intentados/partido">T1C</th>
-          <th data-c="T1IPG" data-d="desc" data-tip="Tiros libres convertidos/partido">T1I</th>
-          <th data-c="T1%" data-d="desc" data-tip="% de tiros libres · T1I / T1A">T1%</th>
+          <th data-c="TCAPG" data-d="desc" class="tc-group" data-tip="Tiros de campo convertidos/partido (2P + 3P)">TCC</th>
+          <th data-c="TCIPG" data-d="desc" class="tc-group" data-tip="Tiros de campo intentados/partido (2P + 3P)">TCI</th>
+          <th data-c="TC%" data-d="desc" class="tc-group" data-tip="% tiros de campo · TCC / TCI">TC%</th>
+          <th data-c="T2APG" data-d="desc" data-tip="Tiros de 2 pts convertidos/partido">T2C</th>
+          <th data-c="T2IPG" data-d="desc" data-tip="Tiros de 2 pts intentados/partido">T2I</th>
+          <th data-c="T2%" data-d="desc" data-tip="% de tiros de 2 pts · T2C / T2I">T2%</th>
+          <th data-c="T3APG" data-d="desc" data-tip="Triples convertidos/partido">T3C</th>
+          <th data-c="T3IPG" data-d="desc" data-tip="Triples intentados/partido">T3I</th>
+          <th data-c="T3%" data-d="desc" data-tip="% de tiros de 3 pts · T3C / T3I">T3%</th>
+          <th data-c="T1APG" data-d="desc" data-tip="Tiros libres convertidos/partido">T1C</th>
+          <th data-c="T1IPG" data-d="desc" data-tip="Tiros libres intentados/partido">T1I</th>
+          <th data-c="T1%" data-d="desc" data-tip="% de tiros libres · T1C / T1I">T1%</th>
           <th data-c="RDPG" data-d="desc" data-tip="Rebotes defensivos/partido">RD</th>
           <th data-c="ROPG" data-d="desc" data-tip="Rebotes ofensivos/partido">RO</th>
           <th data-c="RPG" data-d="desc" data-tip="Rebotes totales/partido (RD + RO)">RT</th>
@@ -521,11 +521,11 @@
           <th data-ca="MPG" data-da="desc" data-tip="Minutos por partido">MIN</th>
           <th data-ca="POS" data-da="desc" data-tip="Posesiones individuales estimadas/partido">POS</th>
           <th data-ca="PTS/POS" data-da="desc" data-tip="Puntos anotados por posesión individual">PTS/POS</th>
-          <th data-ca="EFG%" data-da="desc" data-tip="% campo efectivo, pesa los triples por su mayor valor · (T2I + 1.5×T3I) / (T2A + T3A)">EFG%</th>
-          <th data-ca="TS%" data-da="desc" data-tip="True Shooting: eficiencia real incluyendo libres · PTS / (2×(TCA + 0.44×T1A))">TS%</th>
+          <th data-ca="EFG%" data-da="desc" data-tip="% campo efectivo, pesa los triples por su mayor valor · (T2C + 1.5×T3C) / (T2I + T3I)">EFG%</th>
+          <th data-ca="TS%" data-da="desc" data-tip="True Shooting: eficiencia real incluyendo libres · PTS / (2×(TCI + 0.44×T1I))">TS%</th>
           <th data-ca="TO%" data-da="asc" data-tip="% de posesiones individuales terminadas en pérdida (menor = mejor)">TO%</th>
           <th data-ca="AST/TO" data-da="desc" data-tip="Ratio asistencias / pérdidas">AST/TO</th>
-          <th data-ca="3PI/TI" data-da="desc" data-tip="% de tiros convertidos que son triples · T3I / (T2I + T3I)">3PI/TI</th>
+          <th data-ca="3PI/TI" data-da="desc" data-tip="% de los tiros de campo intentados que son triples · T3I / (T2I + T3I)">3PI/TI</th>
           <th data-ca="ORtg" data-da="desc" data-tip="Puntos producidos por 100 posesiones individuales">ORtg</th>
           <th data-ca="USG%" data-da="desc" data-tip="% de posesiones del equipo usadas por el jugador mientras está en cancha">USG%</th>
           <th data-ca="AST%" data-da="desc" data-tip="% de las canastas de sus compañeros que asistió mientras estaba en cancha (estimado) · AST / ((Min / (MinEq/5)) × TCCEq − TCC)">AST%</th>
@@ -731,6 +731,14 @@
   <div class="sidebar-layout">
     <!-- LEFT SIDEBAR -->
     <div class="ctrl-sidebar" id="tCtrlBody">
+      <div class="fsb-group">
+        <span class="fsb-lbl">Vista</span>
+        <div class="fsb-pills">
+          <button class="active" id="tSideOwn" onclick="setTSide('own')">Equipo</button>
+          <button id="tSideOpp" onclick="setTSide('opp')">Rivales</button>
+        </div>
+      </div>
+      <div class="fsb-sep"></div>
       <div class="fsb-group">
         <span class="fsb-lbl">Estadísticas</span>
         <div class="fsb-pills">
@@ -1022,6 +1030,7 @@
     </div>
     <!-- RIGHT: table -->
     <div class="sidebar-main">
+      <div class="t-side-note">Promedios de los <strong>rivales</strong> contra cada equipo. Récord, PACE y DRtg son del equipo.</div>
       <div class="scroll-bar-outer" id="tScrollOuter"><div class="scroll-bar-inner" id="tScrollInner"></div></div>
       <div class="table-wrap" id="tTableWrap">
     <div class="table-card" id="tCardBasic">
@@ -1034,15 +1043,15 @@
           <th data-c="Perdidos" data-d="asc" data-tip="Partidos perdidos">P</th>
           <th data-c="W%" data-d="desc" data-tip="% de victorias · G / PJ">W%</th>
           <th data-c="PTSPG" data-d="desc" data-tip="Puntos por partido">PTS</th>
-          <th data-c="T2APG" data-d="desc" data-tip="Tiros de 2 pts intentados/partido">T2C</th>
-          <th data-c="T2IPG" data-d="desc" data-tip="Tiros de 2 pts convertidos/partido">T2I</th>
-          <th data-c="T2%" data-d="desc" data-tip="% de tiros de 2 pts · T2I / T2A">T2%</th>
-          <th data-c="T3APG" data-d="desc" data-tip="Tiros de 3 pts intentados/partido">T3C</th>
-          <th data-c="T3IPG" data-d="desc" data-tip="Tiros de 3 pts convertidos/partido">T3I</th>
-          <th data-c="T3%" data-d="desc" data-tip="% de tiros de 3 pts · T3I / T3A">T3%</th>
-          <th data-c="T1APG" data-d="desc" data-tip="Tiros libres intentados/partido">T1C</th>
-          <th data-c="T1IPG" data-d="desc" data-tip="Tiros libres convertidos/partido">T1I</th>
-          <th data-c="T1%" data-d="desc" data-tip="% de tiros libres · T1I / T1A">T1%</th>
+          <th data-c="T2APG" data-d="desc" data-tip="Tiros de 2 pts convertidos/partido">T2C</th>
+          <th data-c="T2IPG" data-d="desc" data-tip="Tiros de 2 pts intentados/partido">T2I</th>
+          <th data-c="T2%" data-d="desc" data-tip="% de tiros de 2 pts · T2C / T2I">T2%</th>
+          <th data-c="T3APG" data-d="desc" data-tip="Triples convertidos/partido">T3C</th>
+          <th data-c="T3IPG" data-d="desc" data-tip="Triples intentados/partido">T3I</th>
+          <th data-c="T3%" data-d="desc" data-tip="% de tiros de 3 pts · T3C / T3I">T3%</th>
+          <th data-c="T1APG" data-d="desc" data-tip="Tiros libres convertidos/partido">T1C</th>
+          <th data-c="T1IPG" data-d="desc" data-tip="Tiros libres intentados/partido">T1I</th>
+          <th data-c="T1%" data-d="desc" data-tip="% de tiros libres · T1C / T1I">T1%</th>
           <th data-c="RDPG" data-d="desc" data-tip="Rebotes defensivos/partido">RD</th>
           <th data-c="ROPG" data-d="desc" data-tip="Rebotes ofensivos/partido">RO</th>
           <th data-c="RTPG" data-d="desc" data-tip="Rebotes totales/partido (RD + RO)">RT</th>
@@ -1068,8 +1077,8 @@
           <th data-ca="ORtg" data-da="desc" data-tip="Eficiencia ofensiva: puntos anotados por 100 posesiones">ORtg</th>
           <th data-ca="DRtg" data-da="asc" data-tip="Eficiencia defensiva: puntos rivales por 100 posesiones (menor = mejor)">DRtg</th>
           <th data-ca="NetRtg" data-da="desc" data-tip="Net Rating: ORtg − DRtg">NetRtg</th>
-          <th data-ca="EFG%" data-da="desc" data-tip="% campo efectivo, pesa los triples por su mayor valor · (T2I + 1.5×T3I) / (T2A + T3A)">EFG%</th>
-          <th data-ca="TS%" data-da="desc" data-tip="True Shooting: eficiencia real incluyendo libres · PTS / (2×(TCA + 0.44×T1A))">TS%</th>
+          <th data-ca="EFG%" data-da="desc" data-tip="% campo efectivo, pesa los triples por su mayor valor · (T2C + 1.5×T3C) / (T2I + T3I)">EFG%</th>
+          <th data-ca="TS%" data-da="desc" data-tip="True Shooting: eficiencia real incluyendo libres · PTS / (2×(TCI + 0.44×T1I))">TS%</th>
           <th data-ca="TOV%" data-da="asc" data-tip="Pérdidas por cada 100 posesiones (menor = mejor)">TOV%</th>
           <th data-ca="ORB%" data-da="desc" data-tip="% de rebotes ofensivos disponibles capturados">ORB%</th>
           <th data-ca="AST%" data-da="desc" data-tip="% de las canastas de campo del equipo que fueron asistidas · AST / TCC">AST%</th>

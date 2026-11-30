@@ -205,12 +205,19 @@ function computeStatsFromGames(games, tm) {
   return d;
 }
 
+// Los filtros por estadística usan los valores del período/condición visibles
+function refreshJRows(){
+  jFiltered=getJFiltered();
+  document.getElementById('jCount').textContent=jFiltered.length;
+  renderJTable();
+}
+
 function setJPeriod(period) {
   jPeriod=period;
   ['jPeriodAll','jPeriodL5','jPeriodL10'].forEach(id=>document.getElementById(id).classList.remove('active'));
   const map={all:'jPeriodAll',last5:'jPeriodL5',last10:'jPeriodL10'};
   document.getElementById(map[period]).classList.add('active');
-  renderJTable();
+  refreshJRows();
 }
 
 function setJLocVis(v) {
@@ -218,7 +225,7 @@ function setJLocVis(v) {
   ['jLocVisAll','jLocVisLocal','jLocVisVisit'].forEach(id=>document.getElementById(id).classList.remove('active'));
   const map={all:'jLocVisAll',local:'jLocVisLocal',visit:'jLocVisVisit'};
   document.getElementById(map[v]).classList.add('active');
-  renderJTable();
+  refreshJRows();
 }
 
 function renderJTable() {
@@ -356,6 +363,7 @@ function onTFilter(){
   if(sv==='DRtg-asc'){tSort='DRtg';tDir='asc';}
   else if(sv==='TOV%-asc'){tSort='TOV%';tDir='asc';}
   else{tSort=sv;tDir='desc';}
+  tDir=tSideDir(tSort,tDir);
   tAdvSort=tSort;tAdvDir=tDir;
   renderTTable();
   if(document.getElementById('sec-t-chart').classList.contains('active'))drawTChart();
@@ -422,7 +430,80 @@ function computeTeamStatsFromGames(gamelog) {
   d['ORB%']=orbDenom>0?Math.round((acc.RO||0)/orbDenom*1000)/10:null;
   d['FTr']=tci>0?Math.round((acc.T1I||0)/tci*1000)/1000:null;
   d['PACE']=d.POSPG;
+  d._gamelog=gamelog;
   return d;
+}
+
+// ── Equipos > Tabla: vista Equipo / Rivales ──
+// 'opp' muestra lo que promedian los rivales contra cada equipo. Récord, PACE y ratings siguen siendo del equipo.
+let tSide='own';
+// Columnas que se ordenan igual en las dos vistas (son del equipo)
+const T_SIDE_SAME=new Set(['Equipo','PJ','Ganados','Perdidos','W%','PACE','POSPG','ORtg','DRtg','NetRtg','KM']);
+// En 'Rivales', primero la mejor defensa: menos es mejor, salvo las pérdidas forzadas
+function tSideDir(col, ownDir){
+  if(tSide!=='opp'||T_SIDE_SAME.has(col))return ownDir;
+  return (col==='PERPG'||col==='TOV%')?'desc':'asc';
+}
+function computeOppStats(d){
+  const gl=d._gamelog||[];
+  if(!gl.length)return d;
+  const o=computeTeamStatsFromGames(gl.map(g=>({...g,myS:g.oppS,oppS:g.myS,ptsFor:g.ptsAgainst,ptsAgainst:g.ptsFor})));
+  ['Equipo','PJ','Ganados','Perdidos','W%','PACE','POSPG','ORtg','DRtg','NetRtg','KM'].forEach(k=>{o[k]=d[k];});
+  return o;
+}
+// Datos que muestra la tabla según período/condición/fase y la vista elegida
+function getTTableData(t){
+  const d=getTeamData(t);
+  if(tSide!=='opp')return d;
+  return d._opp||(d._opp=computeOppStats(d));
+}
+
+const T_OPP_TIPS={
+  PTSPG:'Puntos recibidos por partido',
+  T2APG:'Dobles convertidos por los rivales/partido', T2IPG:'Dobles intentados por los rivales/partido', 'T2%':'% de dobles permitido a los rivales',
+  T3APG:'Triples convertidos por los rivales/partido', T3IPG:'Triples intentados por los rivales/partido', 'T3%':'% de triples permitido a los rivales',
+  T1APG:'Libres convertidos por los rivales/partido', T1IPG:'Libres intentados por los rivales/partido', 'T1%':'% de libres de los rivales',
+  RDPG:'Rebotes defensivos de los rivales/partido', ROPG:'Rebotes ofensivos concedidos/partido', RTPG:'Rebotes totales de los rivales/partido',
+  ASTPG:'Asistencias permitidas/partido', RECPG:'Recuperos de los rivales/partido', PERPG:'Pérdidas forzadas a los rivales/partido',
+  TAPPG:'Tapones de los rivales/partido', VALPG:'Valoración de los rivales/partido',
+  'EFG%':'% campo efectivo permitido a los rivales', 'TS%':'True Shooting permitido a los rivales',
+  'TOV%':'Pérdidas forzadas por cada 100 posesiones rivales (mayor = mejor)',
+  'ORB%':'% de rebotes ofensivos concedidos al rival (menor = mejor)',
+  'AST%':'% de las canastas de los rivales que fueron asistidas', FTr:'Libres intentados por tiro de campo de los rivales'
+};
+
+function setTSide(side){
+  tSide=side;
+  const own=document.getElementById('tSideOwn'), opp=document.getElementById('tSideOpp');
+  if(own)own.classList.toggle('active',side==='own');
+  if(opp)opp.classList.toggle('active',side==='opp');
+  document.getElementById('sec-t-tabla').classList.toggle('t-side-opp',side==='opp');
+  document.querySelectorAll('#tCardBasic thead th[data-c], #tCardAdv thead th[data-ca]').forEach(th=>{
+    const col=th.dataset.c||th.dataset.ca;
+    if(th.dataset.tipOwn===undefined)th.dataset.tipOwn=th.dataset.tip||'';
+    th.dataset.tip=(side==='opp'&&T_OPP_TIPS[col])||th.dataset.tipOwn;
+    if(col==='KM'||col==='ORtg'||col==='NetRtg')th.classList.add('t-own-only');
+  });
+  // Mantener la columna de orden; si queda oculta, usar su equivalente visible
+  if(side==='opp'){
+    if(tSort==='KM')tSort='W%';
+    if(tAdvSort==='ORtg'||tAdvSort==='NetRtg')tAdvSort='DRtg';
+  }
+  const ownDir=(c,sel,attr)=>{
+    const th=document.querySelector(`${sel}="${c}"]`);
+    return (th&&th.dataset[attr])||(c==='DRtg'||c==='TOV%'?'asc':'desc');
+  };
+  tDir=tSideDir(tSort,ownDir(tSort,'#tCardBasic th[data-c','d'));
+  tAdvDir=tSideDir(tAdvSort,ownDir(tAdvSort,'#tCardAdv th[data-ca','da'));
+  refreshTRows();
+  setTimeout(()=>remeasureScroll('tTableWrap'),30);
+}
+
+// Los filtros por estadística usan los valores visibles
+function refreshTRows(){
+  tFiltered=getTFiltered();
+  document.getElementById('tCount').textContent=tFiltered.length;
+  renderTTable();
 }
 
 function setTPeriod(period) {
@@ -430,7 +511,7 @@ function setTPeriod(period) {
   ['tPeriodAll','tPeriodL5','tPeriodL10'].forEach(id=>document.getElementById(id).classList.remove('active'));
   const map={all:'tPeriodAll',last5:'tPeriodL5',last10:'tPeriodL10'};
   document.getElementById(map[period]).classList.add('active');
-  renderTTable();
+  refreshTRows();
 }
 
 function setTLocVis(v) {
@@ -438,7 +519,7 @@ function setTLocVis(v) {
   ['tLocVisAll','tLocVisLocal','tLocVisVisit'].forEach(id=>document.getElementById(id).classList.remove('active'));
   const map={all:'tLocVisAll',local:'tLocVisLocal',visit:'tLocVisVisit'};
   document.getElementById(map[v]).classList.add('active');
-  renderTTable();
+  refreshTRows();
 }
 
 function renderTTable() {
@@ -447,12 +528,12 @@ function renderTTable() {
   rows.sort((a,b)=>{
     let av,bv;
     if(tSort==='KM'){av=a.KM==null?-1:a.KM;bv=b.KM==null?-1:b.KM;}
-    else{const ad=getTeamData(a),bd=getTeamData(b);av=ad[tSort];bv=bd[tSort];}
+    else{const ad=getTTableData(a),bd=getTTableData(b);av=ad[tSort];bv=bd[tSort];}
     return tDir==='desc'?(bv>av?1:bv<av?-1:0):(av>bv?1:av<bv?-1:0);
   });
   const tbody=document.getElementById('tTbody'); tbody.innerHTML='';
   rows.forEach((t,i)=>{
-    const d=getTeamData(t);
+    const d=getTTableData(t);
     const tr=document.createElement('tr');
     if(i<3)tr.className='top'+(i+1);
     const wc=d['W%']>=60?'win-rate-high':d['W%']>=40?'win-rate-mid':'win-rate-low';
@@ -470,8 +551,8 @@ function renderTTable() {
       <td class="pts-cell">${f1(d['T1%'])}%</td>
       <td>${f2(d.RDPG)}</td><td>${f2(d.ROPG)}</td><td class="pts-cell">${f2(d.RTPG)}</td>
       <td>${f2(d.ASTPG)}</td><td>${f2(d.RECPG)}</td><td>${f2(d.PERPG)}</td><td>${f2(d.TAPPG)}</td>
-      <td class="${d.VALPG>=0?'val-pos':'val-neg'}">${f2(d.VALPG)}</td>
-      <td class="km-cell">${t.KM!=null?t.KM.toLocaleString('es-AR'):'—'}</td>`;
+      <td class="${tSide==='opp'?'':d.VALPG>=0?'val-pos':'val-neg'}">${f2(d.VALPG)}</td>
+      <td class="km-cell t-own-only">${t.KM!=null?t.KM.toLocaleString('es-AR'):'—'}</td>`;
     tbody.appendChild(tr);
   });
   document.querySelectorAll('#tCardBasic thead th').forEach(th=>{
@@ -483,7 +564,7 @@ function renderTTable() {
 function renderTAdvTable() {
   let rows=[...tFiltered];
   rows.sort((a,b)=>{
-    const ad=getTeamData(a),bd=getTeamData(b);
+    const ad=getTTableData(a),bd=getTTableData(b);
     let av=ad[tAdvSort],bv=bd[tAdvSort];
     if(av==null&&bv==null)return 0;
     if(av==null)return 1; if(bv==null)return -1;
@@ -492,8 +573,13 @@ function renderTAdvTable() {
   const tbody=document.getElementById('tTbodyAdv'); if(!tbody)return; tbody.innerHTML='';
   const fPct=v=>v==null||isNaN(v)?'—':v.toFixed(1)+'%';
   const fVal=v=>v==null||isNaN(v)?'—':v.toFixed(2);
+  // Colores siempre desde el equipo de la fila: en 'Rivales' se invierten
+  const advCls=(high,low)=>{
+    if(tSide==='opp')[high,low]=[low,high];
+    return high?'adv-hi':low?'adv-lo':'';
+  };
   rows.forEach((t,i)=>{
-    const d=getTeamData(t);
+    const d=getTTableData(t);
     const tr=document.createElement('tr');
     if(i<3)tr.className='top'+(i+1);
     const wc=d['W%']>=60?'win-rate-high':d['W%']>=40?'win-rate-mid':'win-rate-low';
@@ -503,15 +589,15 @@ function renderTAdvTable() {
       <td style="color:var(--green);font-weight:700">${d.Ganados}</td>
       <td class="${wc}">${d['W%'].toFixed(1)}%</td>
       <td style="color:var(--muted)">${f1(d.PACE||d.POSPG)}</td>
-      <td class="ortg-hi">${f1(d.ORtg)}</td>
+      <td class="ortg-hi t-own-only">${f1(d.ORtg)}</td>
       <td class="drtg-lo">${f1(d.DRtg)}</td>
-      <td class="${nc}">${d.NetRtg>=0?'+':''}${f1(d.NetRtg)}</td>
-      <td class="${d['EFG%']>=54?'adv-hi':d['EFG%']<48?'adv-lo':''}">${fPct(d['EFG%'])}</td>
-      <td class="${d['TS%']>=57?'adv-hi':d['TS%']<50?'adv-lo':''}">${fPct(d['TS%'])}</td>
-      <td class="${d['TOV%']<=12?'adv-hi':d['TOV%']>=18?'adv-lo':''}">${fPct(d['TOV%'])}</td>
-      <td class="${d['ORB%']>=30?'adv-hi':d['ORB%']<22?'adv-lo':''}">${fPct(d['ORB%'])}</td>
-      <td class="${d['AST%']>=52?'adv-hi':d['AST%']<43?'adv-lo':''}">${fPct(d['AST%'])}</td>
-      <td class="${d['FTr']>=0.28?'adv-hi':d['FTr']<0.18?'adv-lo':''}">${fVal(d['FTr'])}</td>`;
+      <td class="${nc} t-own-only">${d.NetRtg>=0?'+':''}${f1(d.NetRtg)}</td>
+      <td class="${advCls(d['EFG%']>=54,d['EFG%']<48)}">${fPct(d['EFG%'])}</td>
+      <td class="${advCls(d['TS%']>=57,d['TS%']<50)}">${fPct(d['TS%'])}</td>
+      <td class="${advCls(d['TOV%']<=12,d['TOV%']>=18)}">${fPct(d['TOV%'])}</td>
+      <td class="${advCls(d['ORB%']>=30,d['ORB%']<22)}">${fPct(d['ORB%'])}</td>
+      <td class="${advCls(d['AST%']>=52,d['AST%']<43)}">${fPct(d['AST%'])}</td>
+      <td class="${advCls(d['FTr']>=0.28,d['FTr']<0.18)}">${fVal(d['FTr'])}</td>`;
     tbody.appendChild(tr);
   });
   document.querySelectorAll('#tCardAdv thead th').forEach(th=>{
@@ -642,28 +728,29 @@ function drawJChart(){
   const sKey=document.getElementById('jSize').value;
   const cBy=document.getElementById('jColor').value;
   const colorFn=p=>cBy==='team'?TEAM_COLORS[p.Equipo]:'#7c3aed';
-  const scatterData=jFiltered;
+  const scatterData=getJFiltered(true);
   drawScatter('jCanvas',jPts,scatterData,xKey,yKey,sKey,colorFn,p=>p.name.split(',')[0].trim(),jHov,jPin,LBL_J);
   buildJLegend(cBy);
 }
 
 function buildJLegend(cBy){
   const el=document.getElementById('jLegend'); if(cBy!=='team'){el.innerHTML='';return;}
-  const teams=[...new Set(jFiltered.map(p=>p.Equipo))].sort();
+  const teams=[...new Set(getJFiltered(true).map(p=>p.Equipo))].sort();
   el.innerHTML=teams.map(t=>`<span><span class="ldot" style="background:${TEAM_COLORS[t]}"></span>${t}</span>`).join('');
 }
 
 function drawTChart(){
+  const chartTeams=getTFiltered(true);
   const xKey=document.getElementById('tX').value;
   const yKey=document.getElementById('tY').value;
   const sKey=document.getElementById('tSize').value;
-  drawScatter('tCanvas',tPts,tFiltered,xKey,yKey,sKey,t=>T_COLORS[t.Equipo],t=>t.Equipo,tHov,tPin,LBL_T);
+  drawScatter('tCanvas',tPts,chartTeams,xKey,yKey,sKey,t=>T_COLORS[t.Equipo],t=>t.Equipo,tHov,tPin,LBL_T);
   buildTLegend();
 }
 
 function buildTLegend(){
   const el=document.getElementById('tLegend');
-  const teams=tFiltered.map(t=>t.Equipo);
+  const teams=getTFiltered(true).map(t=>t.Equipo);
   el.innerHTML=teams.map(t=>`<span><span class="ldot" style="background:${T_COLORS[t]}"></span>${t}</span>`).join('');
 }
 
