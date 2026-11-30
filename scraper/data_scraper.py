@@ -23,6 +23,8 @@ import cloudscraper
 from bs4 import BeautifulSoup
 import pandas as pd
 
+from player_aliases import canonical_player_name
+
 # ---------------------------------------------------------------------------
 # Config
 # ---------------------------------------------------------------------------
@@ -593,6 +595,10 @@ def _build_row(player: dict, team: str, rival: str, condition: str, won: bool, m
     name = player["nombre"]
     apellido, nombre_str = _split_name(name)
     nombre_completo = f"{apellido}, {nombre_str}" if nombre_str else apellido
+    _canon = canonical_player_name("liga_argentina", team, nombre_completo)
+    if _canon != nombre_completo:
+        nombre_completo = _canon
+        apellido, nombre_str = _split_name(nombre_completo)
 
     tiempo = player["min"]
     try:
