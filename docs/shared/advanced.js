@@ -172,8 +172,8 @@ const ADV_VIEWS = {
     { id: 'onoff', label: 'On-off',
       note: 'Rendimiento del equipo con el jugador en cancha contra el jugador en el banco, en puntos por 100 posesiones. "Dif. defensa" es positiva cuando el equipo recibe menos puntos con él en cancha. El banco incluye todos los partidos del equipo, también los que el jugador no estaba en el plantel.',
       params: [
-        { id: 'min', label: 'Mín. en cancha', opts: [100, 200, 300, 500, 800], field: r => r.minOn, suffix: ' min' },
-        { id: 'min2', label: 'Mín. en el banco', opts: [50, 100, 200, 300], field: r => r.minOff, suffix: ' min' }],
+        { id: 'min', label: 'Mín. en cancha', opts: [50, 100, 200, 300, 500, 800], field: r => r.minOn, suffix: ' min' },
+        { id: 'min2', label: 'Mín. en el banco', opts: [25, 50, 100, 200, 300], field: r => r.minOff, suffix: ' min' }],
       defaultSort: 'netDiff',
       cols: () => [_avPlayerCol, _avTeamCol,
         _avCol('pj', 'PJ', 'Partidos jugados', r => r.pj),
@@ -351,6 +351,16 @@ function _avAutoMin(rows, param, kind) {
   return pick;
 }
 
+// Con varios mínimos se eligen en orden, cada uno sobre las filas que dejaron los anteriores
+function _avAutoParams(kind) {
+  const st = advState[kind], v = _avView(kind);
+  let rows = _avBaseRows(kind);
+  v.params.forEach(p => {
+    st.params[p.id] = _avAutoMin(rows, p, kind);
+    rows = rows.filter(r => p.field(r, kind) >= st.params[p.id]);
+  });
+}
+
 function _avBaseRows(kind) {
   const st = advState[kind], v = _avView(kind);
   if (v.id === 'duos') return st.mode === 'quintetos' ? ADV_DATA.quintetos : ADV_DATA.duos;
@@ -361,9 +371,7 @@ function _avBaseRows(kind) {
 function _avSetView(kind, id) {
   const st = advState[kind];
   st.view = id; st.params = {}; st.sort = null; st.q = ''; st.team = '';
-  const v = _avView(kind);
-  const base = _avBaseRows(kind);
-  v.params.forEach(p => { st.params[p.id] = _avAutoMin(base, p, kind); });
+  _avAutoParams(kind);
   _avDrawChrome(kind);
   renderAdvanced(kind);
 }
@@ -394,18 +402,15 @@ function _avDrawChrome(kind) {
   _avEl(kind, 'Note').textContent = v.note;
 }
 
-function advSetView(kind, id) { _avSetView(kind, id); }
+function advSetView(kind, id) { if (ADV_DATA) _avSetView(kind, id); }
 function advSetQuery(kind, q) { advState[kind].q = q; renderAdvanced(kind); }
 function advSetTeam(kind, t) { advState[kind].team = t; renderAdvanced(kind); }
 function advSetConf(kind, c) { advState[kind].conf = c; _avDrawChrome(kind); renderAdvanced(kind); }
 function advSetWin(kind, w) { advState[kind].win = Number(w); advState[kind].sort = null; _avDrawChrome(kind); renderAdvanced(kind); }
 function advSetMode(kind, m) {
   advState[kind].mode = m; advState[kind].sort = null;
-  const v = _avView(kind), base = _avBaseRows(kind);
-  v.params.forEach(p => {
-    const opts = m === 'quintetos' ? [5, 10, 20, 30, 50] : [10, 20, 30, 50, 100, 200];
-    p.opts = opts; advState[kind].params[p.id] = _avAutoMin(base, p, kind);
-  });
+  _avView(kind).params.forEach(p => { p.opts = m === 'quintetos' ? [5, 10, 20, 30, 50] : [10, 20, 30, 50, 100, 200]; });
+  _avAutoParams(kind);
   _avDrawChrome(kind); renderAdvanced(kind);
 }
 function advSetParam(kind, id, val) { advState[kind].params[id] = Number(val); renderAdvanced(kind); }
