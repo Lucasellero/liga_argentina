@@ -305,6 +305,7 @@ Columnas: `liga, nombre_completo, nombre_abreviado, fecha_nacimiento, url_perfil
 - Usado en cada `index.html` para calcular la columna `Edad` de la tabla de jugadores. Se carga en paralelo con el CSV de stats en `initApp()` via `Promise.all`. Se indexa en `DOB_MAP` por `nombre_abreviado`.
 - **Homónimos** (ej. `GOMEZ, M.` en UNION (SF) y en CENTRAL ENTRERRIANO, ambos en Liga Argentina 2026/27): Liga Argentina y Liga Nacional arman `DOB_MAP` con `addDob()` y buscan con `lookupDob(DOB_MAP, nombre, equipo)` (`docs/shared/common.js`): clave `nombre||equipo`, con fallback a solo nombre, que queda en `null` si el nombre tiene fechas distintas en la liga (mejor `—` que la edad de otro jugador). Femenina, Desarrollo y Formativas siguen indexando solo por nombre.
 - `calcAge(dob)` calcula la edad exacta en años enteros (considera si el cumpleaños ya ocurrió en el año actual).
+- `MANUAL_PLAYERS` en `players_dob_scraper.py`: jugadores que el sitio no lista en el roster o que figuran con otra grafía que el box (hoy: `COLOMB, D.` = Diego Collomb, SAN MARTÍN (C), 01/10/2004, dato dado por el usuario). Se agregan en cada corrida para que un re-scrape no los borre.
 - Si el archivo no existe o falla el fetch, la app continúa sin errores y los jugadores sin DOB muestran `—`.
 
 ## CSV: players_photos.csv + docs/shared/fotos/

@@ -311,6 +311,14 @@ def collect_league_players(scraper, liga: dict) -> dict[str, tuple[str, str]]:
 # Main
 # ---------------------------------------------------------------------------
 
+# Jugadores que el sitio no lista en el roster del equipo (o con otra grafía que el box).
+# Se agregan en cada corrida si no vinieron del scraping. nombre_abreviado = como figura en el CSV de stats.
+MANUAL_PLAYERS = [
+    {"liga": "Liga Nacional", "nombre_completo": "DIEGO COLLOMB", "nombre_abreviado": "COLOMB, D.",
+     "fecha_nacimiento": "01/10/2004", "url_perfil": "", "equipo": "SAN MARTÍN (C)"},
+]
+
+
 def run(output_path: Path, ligas: list[str] | None = None):
     leagues = [l for l in LEAGUES if not ligas or l["nombre"] in ligas]
     if not leagues:
@@ -344,6 +352,11 @@ def run(output_path: Path, ligas: list[str] | None = None):
                 log.warning("  No se pudo obtener perfil: %s", player_url)
 
             time.sleep(REQUEST_DELAY)
+
+    scraped = {(r["liga"], r["nombre_abreviado"], r["equipo"]) for r in all_rows}
+    for m in MANUAL_PLAYERS:
+        if any(l["nombre"] == m["liga"] for l in leagues) and (m["liga"], m["nombre_abreviado"], m["equipo"]) not in scraped:
+            all_rows.append(dict(m))
 
     if not all_rows:
         log.error("No se obtuvieron datos.")
