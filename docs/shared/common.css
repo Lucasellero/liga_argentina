@@ -1640,3 +1640,23 @@ input[type=date]::-webkit-calendar-picker-indicator:hover{opacity:1;}
 #sec-t-tabla.t-side-opp .t-side-note{display:block;}
 #sec-t-tabla.t-side-opp .t-own-only{display:none;}
 @media (max-width:640px){.t-side-note{padding:0 12px;}}
+
+/* ── Avanzadas (Jugadores / Equipos > Avanzadas) ── */
+.av-views{display:flex;flex-wrap:wrap;gap:8px;padding:16px 40px 4px;}
+.av-pill{background:var(--surface);border:1px solid var(--border2);color:var(--muted);font:inherit;font-size:.76rem;font-weight:600;padding:6px 14px;border-radius:20px;cursor:pointer;transition:all .15s;}
+.av-pill:hover{color:var(--text);}
+.av-pill.active{background:rgba(139,92,246,.16);border-color:rgba(139,92,246,.55);color:var(--purple-l);}
+.av-bar{margin-top:8px;}
+.av-select{min-width:130px;}
+.av-chart{padding:14px 40px 0;max-width:820px;}
+.av-chart svg{display:block;background:var(--surface);border:1px solid var(--border2);border-radius:12px;}
+.av-chart-note{font-size:.72rem;color:var(--muted);line-height:1.5;margin:8px 0 0;}
+.av-names{white-space:normal;font-weight:600;color:var(--text-bright);}
+.av-card .rank-th{width:44px;}
+.av-card .av-text{text-align:left;white-space:nowrap;padding-left:12px;padding-right:18px;}
+.av-card .av-stat{text-align:center;min-width:64px;padding-left:6px;padding-right:6px;}
+.av-card td.av-text:first-of-type{min-width:130px;}
+@media (max-width:640px){
+  .av-views{padding:12px 12px 4px;}
+  .av-chart{padding:12px 12px 0;}
+}

@@ -127,6 +127,10 @@
     <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
     Clutch
   </button>
+  <button class="sub-tab" onclick="switchSection('t-avz')">
+    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    Avanzadas
+  </button>
   <div class="sub-tabs-spacer"></div>
 </div>
 
@@ -155,6 +159,10 @@
   <button class="sub-tab" onclick="switchSection('j-clutch')">
     <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
     Clutch
+  </button>
+  <button class="sub-tab" onclick="switchSection('j-avz')">
+    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    Avanzadas
   </button>
   <div class="sub-tabs-spacer"></div>
 </div>
@@ -1643,8 +1651,10 @@
 </div>
 
 <div class="section" id="sec-j-clutch"></div>
+<div class="section" id="sec-j-avz"></div>
 
 <div class="section" id="sec-t-clutch"></div>
+<div class="section" id="sec-t-avz"></div>
 
 <!-- ============================= QUINTETOS ============================= -->
 <div class="section" id="sec-quintetos">
@@ -1765,6 +1775,7 @@
 
 <script src="../shared/common.js"></script>
 <script src="../shared/clutch.js"></script>
+<script src="../shared/advanced.js"></script>
 <script src="liga_nacional.js"></script>
 <footer style="text-align:center;padding:18px 40px;margin-top:12px;border-top:1px solid var(--border);color:var(--muted);font-size:.78rem;display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;">
   <a href="mailto:scoutea2@gmail.com" style="color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:color .2s;" onmouseover="this.style.color='var(--purple-l)'" onmouseout="this.style.color='var(--muted)'">✉ scoutea2@gmail.com</a>

@@ -56,6 +56,10 @@ jobs:
         continue-on-error: true
         run: python scraper/clutch_stats.py argentina
 
+      - name: Avanzadas – argentina
+        continue-on-error: true
+        run: python scraper/advanced_stats.py argentina
+
       # ── Liga Nacional ───────────────────────────────────────────────────────
       - name: Stats – Liga Nacional
         run: python scraper/data_scraper_nacional.py
@@ -109,6 +113,10 @@ jobs:
         continue-on-error: true
         run: python scraper/clutch_stats.py nacional
 
+      - name: Avanzadas – nacional
+        continue-on-error: true
+        run: python scraper/advanced_stats.py nacional
+
       # ── Liga Femenina ───────────────────────────────────────────────────────
       # Desactivada (septiembre 2026): la temporada 2026/27 de Liga Femenina
       # todavía no arrancó. Descomentar estos 3 steps cuando arranque.
@@ -121,7 +129,8 @@ jobs:
       # - name: Jugada a jugada – Liga Femenina
       #   run: python scraper/pbp_scraper_femenina.py
       #
-      # Al reactivar: sumar también docs/liga_femenina/clutch.json a FILES (abajo).
+      # Al reactivar: sumar también docs/liga_femenina/clutch.json y advanced.json a FILES (abajo),
+      # más un step igual al de Clutch con `python scraper/advanced_stats.py femenina`.
       # - name: Clutch – Liga Femenina
       #   continue-on-error: true
       #   run: python scraper/clutch_stats.py femenina
@@ -139,6 +148,10 @@ jobs:
       - name: Clutch – Liga de Desarrollo
         continue-on-error: true
         run: python scraper/clutch_stats.py proximo
+
+      - name: Avanzadas – proximo
+        continue-on-error: true
+        run: python scraper/advanced_stats.py proximo
 
       - name: Fixture próximos partidos – Liga de Desarrollo
         run: python scraper/fixture_scraper_proximo.py
@@ -201,14 +214,17 @@ jobs:
             docs/liga_argentina/liga_argentina_shots.csv
             docs/liga_argentina/fixture_upcoming.csv
             docs/liga_argentina/clutch.json
+            docs/liga_argentina/advanced.json
             docs/liga_nacional/liga_nacional.csv
             docs/liga_nacional/liga_nacional_shots.csv
             docs/liga_nacional/fixture_upcoming.csv
             docs/liga_nacional/clutch.json
+            docs/liga_nacional/advanced.json
             docs/liga_proximo/liga_proximo.csv
             docs/liga_proximo/liga_proximo_shots.csv
             docs/liga_proximo/fixture_upcoming.csv
             docs/liga_proximo/clutch.json
+            docs/liga_proximo/advanced.json
           )
           for f in "${FILES[@]}"; do
             [ -f "$f" ] && git add "$f" || echo "skip (no existe): $f"

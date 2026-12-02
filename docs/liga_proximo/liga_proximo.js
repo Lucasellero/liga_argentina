@@ -325,12 +325,12 @@ const f1=v=>v==null||isNaN(v)?'—':v.toFixed(1);
 // NAV
 // ============================================================
 const _SUB_GROUP = {
-  't-tabla':'equipos','t-chart':'equipos','quintetos':'equipos','t-tiro':'equipos','t-conexiones':'equipos','t-clutch':'equipos','t-ficha':'equipos',
-  'j-tabla':'jugadores','j-tiro':'jugadores','j-chart':'jugadores','j-conexiones':'jugadores','j-clutch':'jugadores'
+  't-tabla':'equipos','t-chart':'equipos','quintetos':'equipos','t-tiro':'equipos','t-conexiones':'equipos','t-clutch':'equipos','t-avz':'equipos','t-ficha':'equipos',
+  'j-tabla':'jugadores','j-tiro':'jugadores','j-chart':'jugadores','j-conexiones':'jugadores','j-clutch':'jugadores','j-avz':'jugadores'
 };
 const _SUB_IDX = {
-  't-tabla':0,'t-chart':2,'quintetos':3,'t-tiro':4,'t-conexiones':5,'t-ficha':1,'t-clutch':6,
-  'j-tabla':0,'j-tiro':1,'j-chart':2,'j-conexiones':3,'j-clutch':4
+  't-tabla':0,'t-chart':2,'quintetos':3,'t-tiro':4,'t-conexiones':5,'t-ficha':1,'t-clutch':6,'t-avz':7,
+  'j-tabla':0,'j-tiro':1,'j-chart':2,'j-conexiones':3,'j-clutch':4,'j-avz':5
 };
 
 
@@ -377,6 +377,8 @@ function switchSection(id) {
   if(id==='t-conexiones') { tCnxInit(); }
   if(id==='j-clutch') openClutch('j');
   if(id==='t-clutch') openClutch('t');
+  if(id==='j-avz') openAdvanced('j');
+  if(id==='t-avz') openAdvanced('t');
   if(id==='t-chart') setTimeout(drawTChart,30);
   if(id==='j-tabla') setTimeout(()=>remeasureScroll('jTableWrap'), 50);
   if(id==='t-tabla') setTimeout(()=>remeasureScroll('tTableWrap'), 50);
